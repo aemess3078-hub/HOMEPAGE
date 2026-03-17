@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { mesModules } from "@/data/site";
 import { MesScreens } from "@/components/site/MesScreens";
+import Image from "next/image";
 
 export const metadata = {
   title: "솔루션",
@@ -16,68 +17,16 @@ function FlowDiagram() {
       <div className="text-sm font-medium text-[color:var(--muted)]">
         공정 흐름도 (예시)
       </div>
-      <svg
-        viewBox="0 0 900 180"
-        className="mt-4 h-auto w-full"
-        role="img"
-        aria-label="수주에서 출고까지 공정 흐름도"
-      >
-        <defs>
-          <linearGradient id="g" x1="0" x2="1">
-            <stop offset="0" stopColor="rgba(47,107,255,0.55)" />
-            <stop offset="1" stopColor="rgba(85,163,255,0.35)" />
-          </linearGradient>
-        </defs>
-        {[
-          { x: 20, t: "수주", d: "Order" },
-          { x: 190, t: "계획", d: "Plan" },
-          { x: 360, t: "생산", d: "Execute" },
-          { x: 530, t: "검사", d: "Quality" },
-          { x: 700, t: "출고", d: "Ship" },
-        ].map((n, i) => (
-          <g key={n.t}>
-            <rect
-              x={n.x}
-              y={50}
-              rx={18}
-              ry={18}
-              width={150}
-              height={80}
-              fill="rgba(0,0,0,0.03)"
-              stroke="rgba(0,0,0,0.10)"
-            />
-            <text
-              x={n.x + 75}
-              y={88}
-              textAnchor="middle"
-              fill="rgba(0,0,0,0.90)"
-              fontSize="18"
-              fontWeight="600"
-            >
-              {n.t}
-            </text>
-            <text
-              x={n.x + 75}
-              y={112}
-              textAnchor="middle"
-              fill="rgba(0,0,0,0.55)"
-              fontSize="12"
-            >
-              {n.d}
-            </text>
-            {i < 4 && (
-              <path
-                d={`M ${n.x + 150} 90 C ${n.x + 170} 90, ${n.x + 170} 90, ${
-                  n.x + 190
-                } 90`}
-                stroke="url(#g)"
-                strokeWidth="4"
-                fill="none"
-              />
-            )}
-          </g>
-        ))}
-      </svg>
+      <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[color:var(--border)] bg-white">
+        <Image
+          src="/images/diagrams/flow.png"
+          alt="통합 데이터 연동 공정 흐름도"
+          fill
+          className="object-contain p-2"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
+        />
+      </div>
       <div className="mt-4 text-sm text-[color:var(--muted)]">
         수주/ERP 연동부터 생산 실행, 검사 결과, 출고까지 데이터를 한 흐름으로
         연결합니다.

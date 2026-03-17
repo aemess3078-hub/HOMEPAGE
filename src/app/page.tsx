@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +13,19 @@ export default function Home() {
     <>
       <Section className="pt-16 sm:pt-20">
         <Container>
+          <div className="mb-8 overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white">
+            <div className="relative h-44 w-full sm:h-56 lg:h-64">
+              <Image
+                src="/images/hero/hero-mes.png"
+                alt="스마트팩토리 MES 배너 이미지"
+                fill
+                className="object-cover object-center"
+                sizes="(min-width: 1024px) 1100px, 100vw"
+                priority
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/70 via-white/35 to-white/0" />
+            </div>
+          </div>
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <div className="flex flex-wrap items-center gap-2">
