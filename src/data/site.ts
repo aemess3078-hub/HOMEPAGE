@@ -99,12 +99,12 @@ export const industries = ["자동차 부품", "식품 제조", "전자 부품"]
 
 export const mesScreens = [
   {
-    src: "/images/mes/mes-01.png",
+    src: "/images/mes/mes-02.png",
     title: "자재발주/입고 관리",
     description: "발주-입고-잔여수량 가시화 예시",
   },
   {
-    src: "/images/mes/mes-02.png",
+    src: "/images/mes/mes-01.png",
     title: "입고 샘플표 출력",
     description: "QR 기반 이력 조회/출력 흐름 예시",
   },
